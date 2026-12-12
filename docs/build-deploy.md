@@ -140,3 +140,12 @@ frame takes up to 45 s. Its colours and transparency match real Firefox.
 | Build takes 30+ minutes | `game/target` on fridge was lost or `Cargo.lock` changed: a cold build. Wait |
 
 Next: [Outside assets and dependencies](assets.md)
+
+## Browser host details
+
+The Next.js page hosts the Bevy WebAssembly canvas. It fetches game JSON at
+startup, so data can be deployed without rebuilding the game. The game version
+in `next.config.mjs` derives from the wasm size and modification time; the page
+appends it to loader and wasm URLs to avoid mixing cached builds. Once the game
+draws, the boot overlay is removed because Firefox composites translucent game
+UI against anything behind the canvas, including stale frames.

@@ -3,10 +3,7 @@
 import { useEffect, useState } from "react"
 import { asset } from "@/lib/asset"
 
-// The whole game is a Bevy (Rust -> WebAssembly) app in public/game/, built by
-// tools/deploy.sh. This page only hosts its canvas.
 let started = false
-// cache-buster for the game files (next.config.mjs): the glue and the wasm must come from the same build
 const V = `?v=${process.env.NEXT_PUBLIC_GAME_V ?? ""}`
 
 export default function Home() {
@@ -24,8 +21,6 @@ export default function Home() {
     const sfx = document.createElement("script")
     sfx.src = asset(`/sfx.js${V}`)
     document.head.appendChild(sfx)
-    // Live data: the game reads these JSON files at startup (game/src/data.rs), so
-    // they can be edited and redeployed without rebuilding the wasm.
     const load = (name: string) =>
       fetch(asset(`/game/data/${name}.json`), { cache: "no-cache" })
         .then((r) => (r.ok ? r.text() : null))
@@ -36,8 +31,6 @@ export default function Home() {
         return import(/* webpackIgnore: true */ asset(`/game/luckymonkey.js${V}`))
       })
       .then((game) => {
-        // Nothing may sit behind the canvas once the game draws: Firefox composites
-        // translucent UI against it (and against stale frames).
         setBooting(false)
         return game.default({ module_or_path: asset(`/game/luckymonkey_bg.wasm${V}`) })
       })
