@@ -1,0 +1,12 @@
+.git
+.github
+node_modules
+.next
+out
+**/target
+**/.env*
+public/game
+web/game
+docs
+art
+Containerfile*
