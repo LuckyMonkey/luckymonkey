@@ -6,7 +6,7 @@ const base = process.env.NEXT_PUBLIC_BASE_PATH ?? ""
 export const metadata: Metadata = {
   title: "Lucky Monkey",
   description: "An isometric jungle network to explore. Proof of concept.",
-  icons: { icon: `${base}/icon.svg` },
+  icons: { icon: `${base}/icon.svg`, apple: "https://go.fridge.run/assets/touch/luckymonkey.png" },
 }
 
 export const viewport: Viewport = {
