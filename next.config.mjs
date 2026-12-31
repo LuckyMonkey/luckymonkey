@@ -11,6 +11,8 @@ try {
 } catch {}
 
 const nextConfig = {
+  // LM_STATIC=1 (Containerfile): the same page written out as plain files, so nothing but a web server is needed to run it
+  ...(process.env.LM_STATIC === "1" ? { output: "export" } : {}),
   basePath,
   reactStrictMode: true,
   poweredByHeader: false,
