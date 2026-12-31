@@ -11,6 +11,8 @@ RUN apt-get update && apt-get install -y --no-install-recommends curl ca-certifi
 RUN curl -fsSL https://github.com/wasm-bindgen/wasm-bindgen/releases/download/0.2.129/wasm-bindgen-0.2.129-x86_64-unknown-linux-musl.tar.gz | tar -xz -C /usr/local/bin --strip-components=1
 WORKDIR /src
 COPY game ./game
+# the board's background is compiled into the game from here
+COPY public/images ./public/images
 RUN cd game && cargo build --release --locked -j 2 --target wasm32-unknown-unknown \
  && wasm-bindgen --target web --no-typescript --out-dir /out target/wasm32-unknown-unknown/release/luckymonkey.wasm \
  && mkdir -p /out/data && cp data/*.json /out/data/
