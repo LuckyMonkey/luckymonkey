@@ -12,6 +12,6 @@ The sound loads `https://fridge.run/fridge-music.js`.
 
 ## Proof
 
-Glacier (2 CPUs, 4 GB), 31 December 2026, from an empty build: the game compiles in about seven minutes. With a read-only root, no
+Glacier (2 CPUs, 4 GB), 31 December 2026, built from source. With a read-only root, no
 capabilities, a 64 MB limit and a network with no way out (`portable-prove.sh luckymonkey <image>`), the page, the game, its data and
 every script the page names answered; ready after 0.6 s, 2 MiB idle, 6 MiB peak, 36 MiB, stops in 0.2 s. The game was not played in a browser from this image.
